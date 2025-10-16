@@ -1,0 +1,2 @@
+1. Create csv i.e. auth.csv payment.csv ux.csv
+2. 

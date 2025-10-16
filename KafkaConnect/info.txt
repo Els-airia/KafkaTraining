@@ -1,0 +1,38 @@
+We've built a data pipeline using Apache Kafka that processes order data. The pipeline consists of three main components:
+1. A Producer that generates order data
+2. A Consumer that stores data in SQLite database
+3. A Data Viewer to analyze the stored data
+ 
+## Components Explained
+ 
+### 1. Kafka Producer (`orders_producer.py`)
+- Generates simulated order data with random:
+  - Order IDs (unique identifiers)
+  - User IDs (user_1 to user_5)
+  - Order amounts ($0-500)
+  - Order statuses (pending, processing, completed, failed)
+- Sends this data to a Kafka topic named "orders"
+- Each message is a JSON object containing order details
+ 
+### 2. Kafka Consumer (`kafka_to_sqlite_manual_new.py`)
+- Listens to the "orders" topic
+- Processes incoming messages in real-time
+- Features:
+  - Manual commit mode (ensures data safety)
+  - Batch processing capability
+  - Deduplication (prevents duplicate orders)
+  - Error handling and logging
+  - Beautiful console output with emojis for better visibility
+- Stores data in SQLite database (`orders.db`)
+ 
+### 3. Data Viewer (`view_sqlite_data.py`)
+- Interactive tool to analyze stored data
+- Features:
+  - View latest orders
+  - Filter by order status
+  - Filter by user ID
+  - Shows database statistics:
+    - Total number of orders
+    - Total amount processed
+    - Number of unique users
+    - Distribution of order statuses

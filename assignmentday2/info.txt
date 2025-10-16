@@ -1,0 +1,55 @@
+Systems:
+    Order: Producer
+    Inventory: Both Producer and consumer
+    Payment: Both Producer and consumer
+    Fulfilment: Both Producer and consumer
+    Notification : Consumer (Multiple Instances linked single group ID)
+
+Topic names:
+    order
+    payment
+    fulfilment
+    notification
+
+Process: 
+1. Order will be a producer 
+2. Inventory will be producer for payment and consumer for order.
+3. Payement will be a prducer for fulfillment and consumner for payment.
+4. Fulfilment will be producer notification and consumer for fulfilment.
+5. Notification will consumer 
+
+Create Partition:
+1. Order should produce 2 partitions based on value as per below logic:
+    a. if order value is less than 1000 write to Partion 0
+    c. if order value is greater than 2000 write to Partion 1
+
+Offset:
+1. We have to implement Partition logic in all the consumer.
+2. We are going to implement the Manual commit for all the messages.
+3. The Notifications should be having earliest but rest of the consumers should be having the latest.
+4. All the other consumers will have minimum of two instance.
+5. enable_auto_commit should be false for all consumer
+
+Structure:
+### order, Inventory
+### Inventory: Consumer 1, Consumer 2
+### Write a seperate kafka script to run all the files
+### simulate, database operations  ... write on to JSON file.
+
+
+
+Script file:
+Run in following order
+ 1. assignmentday2/inventory/inventory_consumer1.py
+    assignmentday2/inventory/inventory_consumer2.py
+    assignmentday2/inventory/inventory_consumer3.py
+ 2. assignmentday2/payment/payment_consumer1.py
+    assignmentday2/payment/payment_consumer2.py
+ 3. assignmentday2/fulfilment/fulfilment_consumer1.py
+    assignmentday2/fulfilment/fulfilment_consumer2.py
+ 4. assignmentday2/notification/notification_consumer1.py
+    assignmentday2/notification/notification_consumer2.py
+    assignmentday2/notification/notification_consumer3.py
+    assignmentday2/notification/notification_consumer4.py
+5.  assignmentday2/ecommerce_order_producer.py
+ 
